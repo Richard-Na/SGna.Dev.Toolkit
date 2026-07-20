@@ -4,33 +4,33 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SGna.Dev.Toolkit"
+        xmlns:view="clr-namespace:SGna.Dev.Toolkit.View"
         mc:Ignorable="d"
         Title="MVVM Sample" Height="360" Width="620">
     <Window.DataContext>
         <local:MainWindowViewModel />
     </Window.DataContext>
-    <Grid Margin="32">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="12" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="24" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-
-        <TextBlock Text="CommunityToolkit.Mvvm 샘플" FontSize="24" FontWeight="SemiBold" />
-        <TextBox Grid.Row="2"
-                 Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
-                 Padding="10"
-                 FontSize="15" />
-        <Button Grid.Row="4"
-                Command="{Binding UpdateMessageCommand}"
-                Content="메시지 업데이트"
-                Padding="14,8"
-                HorizontalAlignment="Left" />
-        <Border Grid.Row="5" Margin="0,24,0,0" Padding="16" Background="#FFF1F5F9" CornerRadius="6" VerticalAlignment="Top">
-            <TextBlock Text="{Binding DisplayMessage}" FontSize="16" TextWrapping="Wrap" />
-        </Border>
-    </Grid>
+    <TabControl>
+        <TabItem Header="MVVM 기본 샘플">
+            <Grid Margin="32">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="24" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Text="CommunityToolkit.Mvvm 샘플" FontSize="24" FontWeight="SemiBold" />
+                <TextBox Grid.Row="2" Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}" Padding="10" FontSize="15" />
+                <Button Grid.Row="4" Command="{Binding UpdateMessageCommand}" Content="메시지 업데이트" Padding="14,8" HorizontalAlignment="Left" />
+                <Border Grid.Row="5" Margin="0,24,0,0" Padding="16" Background="#FFF1F5F9" CornerRadius="6" VerticalAlignment="Top">
+                    <TextBlock Text="{Binding DisplayMessage}" FontSize="16" TextWrapping="Wrap" />
+                </Border>
+            </Grid>
+        </TabItem>
+        <TabItem Header="IIS API 예제">
+            <view:IisStatusView />
+        </TabItem>
+    </TabControl>
 </Window>
